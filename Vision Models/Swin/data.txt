@@ -1,0 +1,463 @@
+Models
+
+Datasets
+
+Spaces
+
+Bucketsnew
+
+Docs
+
+Enterprise
+
+Pricing
+
+WebsiteTasksHuggingChatCollectionsLanguagesOrganizationsCommunityBlogPostsDaily PapersLearnDiscordForumGitHubSolutionsTeam & EnterpriseHugging Face PROEnterprise SupportInference ProvidersInference EndpointsStorage Buckets
+
+WebsiteTasksHuggingChatCollectionsLanguagesOrganizations
+
+Tasks
+
+HuggingChat
+
+Collections
+
+Languages
+
+Organizations
+
+CommunityBlogPostsDaily PapersLearnDiscordForumGitHub
+
+Blog
+
+Posts
+
+Daily Papers
+
+Learn
+
+Discord
+
+Forum
+
+GitHub
+
+SolutionsTeam & EnterpriseHugging Face PROEnterprise SupportInference ProvidersInference EndpointsStorage Buckets
+
+Team & Enterprise
+
+Hugging Face PRO
+
+Enterprise Support
+
+Inference Providers
+
+Inference Endpoints
+
+Storage Buckets
+
+Log In
+
+Sign Up
+
+Transformers documentation
+
+Swin Transformer
+
+Transformers
+
+and get access to the augmented documentation experience
+
+to get started
+
+This model was released on 2021-03-25 and added to Hugging Face Transformers on 2022-01-21.
+
+Swin Transformer
+
+Swin Transformeris a hierarchical vision transformer. Images are processed in patches and windowed self-attention is used to capture local information. These windows are shifted across the image to allow for cross-window connections, capturing global information more efficiently. This hierarchical approach with shifted windows allows the Swin Transformer to process images effectively at different scales and achieve linear computational complexity relative to image size, making it a versatile backbone for various vision tasks like image classification and object detection.
+
+You can find all official Swin Transformer checkpoints under theMicrosoftorganization.
+
+Click on the Swin Transformer models in the right sidebar for more examples of how to apply Swin Transformer to different image tasks.
+
+The example below demonstrates how to classify an image withPipelineor theAutoModelclass.
+
+Notes
+
+Swin can pad the inputs for any input height and width divisible by32.
+
+Swin can be used as abackbone. Whenoutput_hidden_states = True, it outputs bothhidden_statesandreshaped_hidden_states. Thereshaped_hidden_stateshave a shape of(batch, num_channels, height, width)rather than(batch_size, sequence_length, num_channels).
+
+SwinConfig
+
+classtransformers.SwinConfig
+
+(transformers_version: str | None = Nonearchitectures: list[str] | None = Noneoutput_hidden_states: bool | None = Falsereturn_dict: bool | None = Truedtype: typing.Union[str, ForwardRef('torch.dtype'), NoneType] = Nonechunk_size_feed_forward: int = 0is_encoder_decoder: bool = Falseid2label: dict[int, str] | dict[str, str] | None = Nonelabel2id: dict[str, int] | dict[str, str] | None = Noneproblem_type: typing.Optional[typing.Literal['regression', 'single_label_classification', 'multi_label_classification']] = Noneimage_size: int | list[int] | tuple[int, int] = 224patch_size: int | list[int] | tuple[int, int] = 4num_channels: int = 3embed_dim: int = 96depths: list[int] | tuple[int, ...] = (2, 2, 6, 2)num_heads: list[int] | tuple[int, ...] = (3, 6, 12, 24)window_size: int = 7mlp_ratio: float | int = 4.0qkv_bias: bool = Truehidden_dropout_prob: float | int = 0.0attention_probs_dropout_prob: float | int = 0.0drop_path_rate: float | int = 0.1hidden_act: str = 'gelu'use_absolute_embeddings: bool = Falseinitializer_range: float = 0.02layer_norm_eps: float = 1e-05encoder_stride: int = 32_out_features: list[str] | None = None_out_indices: list[int] | None = None)
+
+Parameters
+
+image_size(Union[int, list[int], tuple[int, int]],optional, defaults to224) —
+The size (resolution) of each image.
+
+patch_size(Union[int, list[int], tuple[int, int]],optional, defaults to4) —
+The size (resolution) of each patch.
+
+num_channels(int,optional, defaults to3) —
+The number of input channels.
+
+embed_dim(int,optional, defaults to96) —
+Dimensionality of the embeddings and hidden states.
+
+depths(list(int),optional, defaults to[2, 2, 6, 2]) —
+Depth of each layer in the Transformer encoder.
+
+num_heads(list(int),optional, defaults to[3, 6, 12, 24]) —
+Number of attention heads in each layer of the Transformer encoder.
+
+window_size(int,optional, defaults to 7) —
+Size of windows.
+
+mlp_ratio(Union[float, int],optional, defaults to4.0) —
+Ratio of the MLP hidden dim to the embedding dim.
+
+qkv_bias(bool,optional, defaults toTrue) —
+Whether to add a bias to the queries, keys and values.
+
+hidden_dropout_prob(Union[float, int],optional, defaults to0.0) —
+The dropout probability for all fully connected layers in the embeddings, encoder, and pooler.
+
+attention_probs_dropout_prob(Union[float, int],optional, defaults to0.0) —
+The dropout ratio for the attention probabilities.
+
+drop_path_rate(Union[float, int],optional, defaults to0.1) —
+Drop path rate for the patch fusion.
+
+hidden_act(str,optional, defaults togelu) —
+The non-linear activation function (function or string) in the decoder. For example,"gelu","relu","silu", etc.
+
+use_absolute_embeddings(bool,optional, defaults toFalse) —
+Whether to use absolute position embeddings.
+
+initializer_range(float,optional, defaults to0.02) —
+The standard deviation of the truncated_normal_initializer for initializing all weight matrices.
+
+layer_norm_eps(float,optional, defaults to1e-05) —
+The epsilon used by the layer normalization layers.
+
+encoder_stride(int,optional, defaults to 32) —
+Factor to increase the spatial resolution by in the decoder head for masked image modeling.
+
+This is the configuration class to store the configuration of a SwinModel. It is used to instantiate a Swin
+model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
+defaults will yield a similar configuration to that of themicrosoft/swin-tiny-patch4-window7-224
+
+Configuration objects inherit fromPreTrainedConfigand can be used to control the model outputs. Read the
+documentation fromPreTrainedConfigfor more information.
+
+Example:
+
+SwinModel
+
+classtransformers.SwinModel
+
+(configadd_pooling_layer= Trueuse_mask_token= False)
+
+Parameters
+
+config(SwinModel) —
+Model configuration class with all the parameters of the model. Initializing with a config file does not
+load the weights associated with the model, only the configuration. Check out thefrom_pretrained()method to load the model weights.
+
+add_pooling_layer(bool,optional, defaults toTrue) —
+Whether or not to apply pooling layer.
+
+use_mask_token(bool,optional, defaults toFalse) —
+Whether or not to create and apply mask tokens in the embedding layer.
+
+The bare Swin Model outputting raw hidden-states without any specific head on top.
+
+This model inherits fromPreTrainedModel. Check the superclass documentation for the generic methods the
+library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
+etc.)
+
+This model is also a PyTorchtorch.nn.Modulesubclass.
+Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
+and behavior.
+
+(pixel_values: torch.FloatTensor | None = Nonebool_masked_pos: torch.BoolTensor | None = Noneoutput_attentions: bool | None = Noneoutput_hidden_states: bool | None = Noneinterpolate_pos_encoding: bool = Falsereturn_dict: bool | None = None**kwargs)→SwinModelOutputortuple(torch.FloatTensor)
+
+Parameters
+
+pixel_values(torch.FloatTensorof shape(batch_size, num_channels, image_size, image_size),optional) —
+The tensors corresponding to the input images. Pixel values can be obtained usingViTImageProcessor. SeeViTImageProcessor.__call__()for details (processor_classusesViTImageProcessorfor processing images).
+
+bool_masked_pos(torch.BoolTensorof shape(batch_size, num_patches),optional) —
+Boolean masked positions. Indicates which patches are masked (1) and which aren’t (0).
+
+output_attentions(bool,optional) —
+Whether or not to return the attentions tensors of all attention layers. Seeattentionsunder returned
+tensors for more detail.
+
+output_hidden_states(bool,optional) —
+Whether or not to return the hidden states of all layers. Seehidden_statesunder returned tensors for
+more detail.
+
+interpolate_pos_encoding(bool,optional, defaults toFalse) —
+Whether to interpolate the pre-trained position encodings.
+
+return_dict(bool,optional) —
+Whether or not to return aModelOutputinstead of a plain tuple.
+
+Returns
+
+SwinModelOutputortuple(torch.FloatTensor)
+
+ASwinModelOutputor a tuple oftorch.FloatTensor(ifreturn_dict=Falseis passed or whenconfig.return_dict=False) comprising various
+elements depending on the configuration (SwinConfig) and inputs.
+
+ASwinModelOutputor a tuple oftorch.FloatTensor(ifreturn_dict=Falseis passed or whenconfig.return_dict=False) comprising various
+elements depending on the configuration (SwinConfig) and inputs.
+
+TheSwinModelforward method, overrides the__call__special method.
+
+Although the recipe for forward pass needs to be defined within this function, one should call theModuleinstance afterwards instead of this since the former takes care of running the pre and post processing steps while
+the latter silently ignores them.
+
+last_hidden_state(torch.FloatTensorof shape(batch_size, sequence_length, hidden_size),optional, defaults toNone) — Sequence of hidden-states at the output of the last layer of the model.
+
+last_hidden_state(torch.FloatTensorof shape(batch_size, sequence_length, hidden_size),optional, defaults toNone) — Sequence of hidden-states at the output of the last layer of the model.
+
+pooler_output(torch.FloatTensorof shape(batch_size, hidden_size),optional, returned whenadd_pooling_layer=Trueis passed) — Average pooling of the last layer hidden-state.
+
+pooler_output(torch.FloatTensorof shape(batch_size, hidden_size),optional, returned whenadd_pooling_layer=Trueis passed) — Average pooling of the last layer hidden-state.
+
+hidden_states(tuple[torch.FloatTensor, ...],optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings, if the model has an embedding layer, +
+one for the output of each layer) of shape(batch_size, sequence_length, hidden_size).Hidden-states of the model at the output of each layer plus the optional initial embedding outputs.
+
+hidden_states(tuple[torch.FloatTensor, ...],optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings, if the model has an embedding layer, +
+one for the output of each layer) of shape(batch_size, sequence_length, hidden_size).
+
+Hidden-states of the model at the output of each layer plus the optional initial embedding outputs.
+
+attentions(tuple[torch.FloatTensor, ...],optional, returned whenoutput_attentions=Trueis passed or whenconfig.output_attentions=True) — Tuple oftorch.FloatTensor(one for each layer) of shape(batch_size, num_heads, sequence_length, sequence_length).Attentions weights after the attention softmax, used to compute the weighted average in the self-attention
+heads.
+
+attentions(tuple[torch.FloatTensor, ...],optional, returned whenoutput_attentions=Trueis passed or whenconfig.output_attentions=True) — Tuple oftorch.FloatTensor(one for each layer) of shape(batch_size, num_heads, sequence_length, sequence_length).
+
+Attentions weights after the attention softmax, used to compute the weighted average in the self-attention
+heads.
+
+reshaped_hidden_states(tuple(torch.FloatTensor),optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings + one for the output of each stage) of
+shape(batch_size, hidden_size, height, width).Hidden-states of the model at the output of each layer plus the initial embedding outputs reshaped to
+include the spatial dimensions.
+
+reshaped_hidden_states(tuple(torch.FloatTensor),optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings + one for the output of each stage) of
+shape(batch_size, hidden_size, height, width).
+
+Hidden-states of the model at the output of each layer plus the initial embedding outputs reshaped to
+include the spatial dimensions.
+
+Example:
+
+SwinForMaskedImageModeling
+
+classtransformers.SwinForMaskedImageModeling
+
+(config)
+
+Parameters
+
+config(SwinForMaskedImageModeling) —
+Model configuration class with all the parameters of the model. Initializing with a config file does not
+load the weights associated with the model, only the configuration. Check out thefrom_pretrained()method to load the model weights.
+
+Swin Model with a decoder on top for masked image modeling, as proposed inSimMIM.
+
+Note that we provide a script to pre-train this model on custom data in ourexamples
+directory.
+
+This model inherits fromPreTrainedModel. Check the superclass documentation for the generic methods the
+library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
+etc.)
+
+This model is also a PyTorchtorch.nn.Modulesubclass.
+Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
+and behavior.
+
+(pixel_values: torch.FloatTensor | None = Nonebool_masked_pos: torch.BoolTensor | None = Noneoutput_attentions: bool | None = Noneoutput_hidden_states: bool | None = Noneinterpolate_pos_encoding: bool = Falsereturn_dict: bool | None = None**kwargs)→SwinMaskedImageModelingOutputortuple(torch.FloatTensor)
+
+Parameters
+
+pixel_values(torch.FloatTensorof shape(batch_size, num_channels, image_size, image_size),optional) —
+The tensors corresponding to the input images. Pixel values can be obtained usingViTImageProcessor. SeeViTImageProcessor.__call__()for details (processor_classusesViTImageProcessorfor processing images).
+
+bool_masked_pos(torch.BoolTensorof shape(batch_size, num_patches)) —
+Boolean masked positions. Indicates which patches are masked (1) and which aren’t (0).
+
+output_attentions(bool,optional) —
+Whether or not to return the attentions tensors of all attention layers. Seeattentionsunder returned
+tensors for more detail.
+
+output_hidden_states(bool,optional) —
+Whether or not to return the hidden states of all layers. Seehidden_statesunder returned tensors for
+more detail.
+
+interpolate_pos_encoding(bool,optional, defaults toFalse) —
+Whether to interpolate the pre-trained position encodings.
+
+return_dict(bool,optional) —
+Whether or not to return aModelOutputinstead of a plain tuple.
+
+Returns
+
+SwinMaskedImageModelingOutputortuple(torch.FloatTensor)
+
+ASwinMaskedImageModelingOutputor a tuple oftorch.FloatTensor(ifreturn_dict=Falseis passed or whenconfig.return_dict=False) comprising various
+elements depending on the configuration (SwinConfig) and inputs.
+
+ASwinMaskedImageModelingOutputor a tuple oftorch.FloatTensor(ifreturn_dict=Falseis passed or whenconfig.return_dict=False) comprising various
+elements depending on the configuration (SwinConfig) and inputs.
+
+TheSwinForMaskedImageModelingforward method, overrides the__call__special method.
+
+Although the recipe for forward pass needs to be defined within this function, one should call theModuleinstance afterwards instead of this since the former takes care of running the pre and post processing steps while
+the latter silently ignores them.
+
+loss(torch.FloatTensorof shape(1,),optional, returned whenbool_masked_posis provided) — Masked image modeling (MLM) loss.
+
+loss(torch.FloatTensorof shape(1,),optional, returned whenbool_masked_posis provided) — Masked image modeling (MLM) loss.
+
+reconstruction(torch.FloatTensorof shape(batch_size, num_channels, height, width)) — Reconstructed pixel values.
+
+reconstruction(torch.FloatTensorof shape(batch_size, num_channels, height, width)) — Reconstructed pixel values.
+
+hidden_states(tuple[torch.FloatTensor, ...],optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings, if the model has an embedding layer, +
+one for the output of each layer) of shape(batch_size, sequence_length, hidden_size).Hidden-states of the model at the output of each layer plus the optional initial embedding outputs.
+
+hidden_states(tuple[torch.FloatTensor, ...],optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings, if the model has an embedding layer, +
+one for the output of each layer) of shape(batch_size, sequence_length, hidden_size).
+
+Hidden-states of the model at the output of each layer plus the optional initial embedding outputs.
+
+attentions(tuple[torch.FloatTensor, ...],optional, returned whenoutput_attentions=Trueis passed or whenconfig.output_attentions=True) — Tuple oftorch.FloatTensor(one for each layer) of shape(batch_size, num_heads, sequence_length, sequence_length).Attentions weights after the attention softmax, used to compute the weighted average in the self-attention
+heads.
+
+attentions(tuple[torch.FloatTensor, ...],optional, returned whenoutput_attentions=Trueis passed or whenconfig.output_attentions=True) — Tuple oftorch.FloatTensor(one for each layer) of shape(batch_size, num_heads, sequence_length, sequence_length).
+
+Attentions weights after the attention softmax, used to compute the weighted average in the self-attention
+heads.
+
+reshaped_hidden_states(tuple(torch.FloatTensor),optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings + one for the output of each stage) of
+shape(batch_size, hidden_size, height, width).Hidden-states of the model at the output of each layer plus the initial embedding outputs reshaped to
+include the spatial dimensions.
+
+reshaped_hidden_states(tuple(torch.FloatTensor),optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings + one for the output of each stage) of
+shape(batch_size, hidden_size, height, width).
+
+Hidden-states of the model at the output of each layer plus the initial embedding outputs reshaped to
+include the spatial dimensions.
+
+Examples:
+
+SwinForImageClassification
+
+classtransformers.SwinForImageClassification
+
+(config)
+
+Parameters
+
+config(SwinForImageClassification) —
+Model configuration class with all the parameters of the model. Initializing with a config file does not
+load the weights associated with the model, only the configuration. Check out thefrom_pretrained()method to load the model weights.
+
+Swin Model transformer with an image classification head on top (a linear layer on top of the final hidden state of
+the [CLS] token) e.g. for ImageNet.
+
+Note that it’s possible to fine-tune Swin on higher resolution images than the ones it has been trained on, by
+settinginterpolate_pos_encodingtoTruein the forward of the model. This will interpolate the pre-trained
+position embeddings to the higher resolution.
+
+This model inherits fromPreTrainedModel. Check the superclass documentation for the generic methods the
+library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
+etc.)
+
+This model is also a PyTorchtorch.nn.Modulesubclass.
+Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
+and behavior.
+
+(pixel_values: torch.FloatTensor | None = Nonelabels: torch.LongTensor | None = Noneoutput_attentions: bool | None = Noneoutput_hidden_states: bool | None = Noneinterpolate_pos_encoding: bool = Falsereturn_dict: bool | None = None**kwargs)→SwinImageClassifierOutputortuple(torch.FloatTensor)
+
+Parameters
+
+pixel_values(torch.FloatTensorof shape(batch_size, num_channels, image_size, image_size),optional) —
+The tensors corresponding to the input images. Pixel values can be obtained usingViTImageProcessor. SeeViTImageProcessor.__call__()for details (processor_classusesViTImageProcessorfor processing images).
+
+labels(torch.LongTensorof shape(batch_size,),optional) —
+Labels for computing the image classification/regression loss. Indices should be in[0, ..., config.num_labels - 1]. Ifconfig.num_labels == 1a regression loss is computed (Mean-Square loss), Ifconfig.num_labels > 1a classification loss is computed (Cross-Entropy).
+
+output_attentions(bool,optional) —
+Whether or not to return the attentions tensors of all attention layers. Seeattentionsunder returned
+tensors for more detail.
+
+output_hidden_states(bool,optional) —
+Whether or not to return the hidden states of all layers. Seehidden_statesunder returned tensors for
+more detail.
+
+interpolate_pos_encoding(bool,optional, defaults toFalse) —
+Whether to interpolate the pre-trained position encodings.
+
+return_dict(bool,optional) —
+Whether or not to return aModelOutputinstead of a plain tuple.
+
+Returns
+
+SwinImageClassifierOutputortuple(torch.FloatTensor)
+
+ASwinImageClassifierOutputor a tuple oftorch.FloatTensor(ifreturn_dict=Falseis passed or whenconfig.return_dict=False) comprising various
+elements depending on the configuration (SwinConfig) and inputs.
+
+ASwinImageClassifierOutputor a tuple oftorch.FloatTensor(ifreturn_dict=Falseis passed or whenconfig.return_dict=False) comprising various
+elements depending on the configuration (SwinConfig) and inputs.
+
+TheSwinForImageClassificationforward method, overrides the__call__special method.
+
+Although the recipe for forward pass needs to be defined within this function, one should call theModuleinstance afterwards instead of this since the former takes care of running the pre and post processing steps while
+the latter silently ignores them.
+
+loss(torch.FloatTensorof shape(1,),optional, returned whenlabelsis provided) — Classification (or regression if config.num_labels==1) loss.
+
+loss(torch.FloatTensorof shape(1,),optional, returned whenlabelsis provided) — Classification (or regression if config.num_labels==1) loss.
+
+logits(torch.FloatTensorof shape(batch_size, config.num_labels)) — Classification (or regression if config.num_labels==1) scores (before SoftMax).
+
+logits(torch.FloatTensorof shape(batch_size, config.num_labels)) — Classification (or regression if config.num_labels==1) scores (before SoftMax).
+
+hidden_states(tuple[torch.FloatTensor, ...],optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings, if the model has an embedding layer, +
+one for the output of each layer) of shape(batch_size, sequence_length, hidden_size).Hidden-states of the model at the output of each layer plus the optional initial embedding outputs.
+
+hidden_states(tuple[torch.FloatTensor, ...],optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings, if the model has an embedding layer, +
+one for the output of each layer) of shape(batch_size, sequence_length, hidden_size).
+
+Hidden-states of the model at the output of each layer plus the optional initial embedding outputs.
+
+attentions(tuple[torch.FloatTensor, ...],optional, returned whenoutput_attentions=Trueis passed or whenconfig.output_attentions=True) — Tuple oftorch.FloatTensor(one for each layer) of shape(batch_size, num_heads, sequence_length, sequence_length).Attentions weights after the attention softmax, used to compute the weighted average in the self-attention
+heads.
+
+attentions(tuple[torch.FloatTensor, ...],optional, returned whenoutput_attentions=Trueis passed or whenconfig.output_attentions=True) — Tuple oftorch.FloatTensor(one for each layer) of shape(batch_size, num_heads, sequence_length, sequence_length).
+
+Attentions weights after the attention softmax, used to compute the weighted average in the self-attention
+heads.
+
+reshaped_hidden_states(tuple(torch.FloatTensor),optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings + one for the output of each stage) of
+shape(batch_size, hidden_size, height, width).Hidden-states of the model at the output of each layer plus the initial embedding outputs reshaped to
+include the spatial dimensions.
+
+reshaped_hidden_states(tuple(torch.FloatTensor),optional, returned whenoutput_hidden_states=Trueis passed or whenconfig.output_hidden_states=True) — Tuple oftorch.FloatTensor(one for the output of the embeddings + one for the output of each stage) of
+shape(batch_size, hidden_size, height, width).
+
+Hidden-states of the model at the output of each layer plus the initial embedding outputs reshaped to
+include the spatial dimensions.
+
+Example:
+
